@@ -62,10 +62,10 @@ test('flags a burst, but not vague "a year ago" dates', () => {
 });
 
 test('counts trainers and finds allegations', () => {
-  const a = analyze(json([{ text: 'Thanks to Asha Rao Sir for the labs' }, { text: 'Mr. Asha was patient' },
+  const a = analyze(json([{ text: 'Thanks to Asha Rao Sir for the labs' }, { text: 'Mr. Asha was patient' }, { text: 'I learnt under Asha sir' },
     { text: 'They asked me to give positive review before leaving' }, { text: 'I read the reviews and joined' }]));
-  assert.deepEqual(a.people[0], { name: 'asha', reviews: 2 });
-  assert.deepEqual(a.allegations, [3]);
+  assert.deepEqual(a.people[0], { name: 'asha', reviews: 3 });
+  assert.deepEqual(a.allegations, [4]);
 });
 
 test('report leaves out reviewer names and skips missing data', () => {

@@ -144,7 +144,7 @@ function findPeople(reviews) {
   const counts = new Map();
   for (const { text } of reviews) {
     const found = new Set();
-    for (const m of text.matchAll(/(\p{Lu}\p{L}+)(?:\s+\p{Lu}\p{L}+)?\s+(?:sir|ma['’]?am|madam)\b/giu)) if (/^\p{Lu}/u.test(m[1])) found.add(m[1].toLowerCase());
+    for (const m of text.matchAll(/(\p{Lu}\p{L}+)(?:\s+\p{Lu}\p{L}+)?\s+(?:[Ss]ir|SIR|[Mm]a['’]?am|[Mm]adam)\b/gu)) found.add(m[1].toLowerCase());
     for (const m of text.matchAll(/\b(?:Mr|Mrs|Ms)\b\.?\s*(\p{Lu}\p{L}+)/gu)) found.add(m[1].toLowerCase());
     for (const n of found) if (!NOT_NAMES.has(n)) counts.set(n, (counts.get(n) || 0) + 1);
   }
