@@ -1,0 +1,9 @@
+{
+  "name": "institute-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent skill that checks a training institute's reviews and claims for warning signs.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" }
+}
